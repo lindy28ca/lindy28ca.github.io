@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lindy Chipana · Artista 2D</title>
+<meta name="description" content="Portafolio de Lindy Chipana Aliaga, artista 2D para videojuegos: personajes, escenarios, interfaces y animación digital.">
+<meta property="og:title" content="Lindy Chipana · Artista 2D">
+<meta property="og:description" content="Personajes, escenarios, UI y arte para videojuegos.">
+<meta property="og:image" content="https://img.itch.zone/aW1nLzI4MzQwNzM5LmpwZWc=/original/JPf8%2BH.jpeg">
+<link rel="icon" href="lindy.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f1ea; --paper2:#efe6dc; --ink:#2b2420; --soft:#6e625a; --line:#dccfc2;
+    --rose:#c4796b; --rose-dk:#a65d50; --sage:#8a9a83; --white:#fffaf5;
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:"DM Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.35;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
+  nav.solid{background:rgba(247,241,234,.9);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .mark{font-family:var(--serif);font-size:1.6rem;font-style:italic;text-decoration:none;letter-spacing:.01em}
+  .mark b{font-weight:600;color:var(--rose)}
+  .menu{display:flex;gap:34px}
+  .menu a{text-decoration:none;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);position:relative}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--rose);transition:width .3s}
+  .menu a:hover{color:var(--ink)} .menu a:hover::after{width:100%}
+
+  /* hero */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:60px;padding:120px 0 80px}
+  .kicker{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--rose-dk);display:flex;align-items:center;gap:14px}
+  .kicker::before{content:"";width:42px;height:1px;background:var(--rose)}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,8vw,6.6rem);line-height:.95;margin:22px 0 26px;letter-spacing:-.015em}
+  .hero h1 em{font-style:italic;color:var(--rose)}
+  .hero p{font-size:1.08rem;color:var(--soft);max-width:480px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:.06em;transition:all .25s}
+  .btn.fill{background:var(--ink);color:var(--paper)}
+  .btn.fill:hover{background:var(--rose-dk)}
+  .btn.line{border:1px solid var(--ink)}
+  .btn.line:hover{background:var(--ink);color:var(--paper)}
+  .portrait{position:relative;justify-self:center;width:min(380px,80vw)}
+  .portrait .arch{aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--paper2);box-shadow:0 30px 60px -30px rgba(80,50,30,.4)}
+  .portrait .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .portrait::before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--rose);border-radius:999px 999px 18px 18px;z-index:-1}
+  .badge{position:absolute;right:-22px;bottom:46px;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:0 14px 30px -18px rgba(80,50,30,.45);font-size:.8rem;line-height:1.35}
+  .badge strong{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--rose-dk)}
+  .scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
+
+  /* section heads */
+  section{padding:110px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+  .head .num{font-family:var(--serif);font-style:italic;color:var(--rose);font-size:1.1rem}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.05;letter-spacing:-.01em}
+  h2 em{font-style:italic;color:var(--rose)}
+  .head p{max-width:380px;color:var(--soft)}
+
+  /* works */
+  .works{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+  .work{grid-column:span 4;text-decoration:none;display:block}
+  .work.big{grid-column:span 7} .work.mid{grid-column:span 5}
+  .work .frame{overflow:hidden;border-radius:6px;background:var(--paper2);aspect-ratio:4/3;position:relative}
+  .work.big .frame,.work.mid .frame{aspect-ratio:16/11}
+  .work .frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+  .work:hover .frame img{transform:scale(1.05)}
+  .work .frame::after{content:"Ver proyecto →";position:absolute;left:18px;bottom:16px;background:var(--white);color:var(--ink);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:all .35s}
+  .work:hover .frame::after{opacity:1;transform:none}
+  .work .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+  .work h3{font-family:var(--serif);font-weight:500;font-size:1.65rem;line-height:1.15}
+  .work .yr{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+  .work p{color:var(--soft);font-size:.95rem;margin-top:6px;max-width:520px}
+  .work .roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .work .roles span{font-size:.72rem;letter-spacing:.06em;padding:4px 11px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
+
+  /* gallery strip */
+  .strip{background:var(--ink);color:var(--paper);padding:90px 0}
+  .strip h2 em{color:#e7a596}
+  .strip .head p{color:#bfb3a9}
+  .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .shots a{display:block;overflow:hidden;border-radius:6px;aspect-ratio:4/3;background:#3a322d}
+  .shots img{width:100%;height:100%;object-fit:cover;transition:transform .6s,opacity .3s;opacity:.9}
+  .shots a:hover img{transform:scale(1.06);opacity:1}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+  .quote{font-family:var(--serif);font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.3;font-style:italic;color:var(--ink);border-left:2px solid var(--rose);padding-left:28px}
+  .about-text p{color:var(--soft);margin-bottom:18px;font-size:1.02rem}
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+  .skill{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .skill .t{font-family:var(--serif);font-size:1.3rem;font-weight:500}
+  .skill .l{font-size:.78rem;color:var(--soft);letter-spacing:.06em}
+  .bar{height:3px;background:var(--paper2);border-radius:3px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),#e3a895)}
+  .focus{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .focus span{font-family:var(--serif);font-style:italic;font-size:1.15rem;padding:6px 16px;border-radius:999px;background:var(--paper2)}
+
+  /* timeline */
+  .alt{background:var(--paper2)}
+  .tl{display:grid;gap:0}
+  .item{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--line)}
+  .item:last-child{border-bottom:1px solid var(--line)}
+  .item .when{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-dk);padding-top:8px}
+  .item h3{font-family:var(--serif);font-weight:500;font-size:1.8rem;line-height:1.15}
+  .item .org{color:var(--soft);font-size:.92rem;margin:4px 0 14px}
+  .item ul{list-style:none;color:var(--soft)}
+  .item li{padding-left:22px;position:relative;margin:6px 0;font-size:.97rem}
+  .item li::before{content:"✦";position:absolute;left:0;color:var(--rose);font-size:.75rem;top:4px}
+  .award{display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--rose);color:var(--rose-dk);padding:5px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.06em;margin-bottom:12px}
+
+  /* contact */
+  .contact{text-align:center;padding:130px 0 90px}
+  .contact h2{font-size:clamp(2.8rem,7vw,5.4rem)}
+  .contact p{color:var(--soft);max-width:460px;margin:22px auto 40px}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;font-size:.8rem;color:var(--soft)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  @media (max-width:900px){
+    .menu{display:none}
+    .hero{grid-template-columns:1fr;text-align:center;gap:50px;padding-top:110px}
+    .kicker{justify-content:center} .hero p{margin:0 auto} .cta{justify-content:center}
+    .portrait{grid-row:1} .badge{right:-6px}
+    .work,.work.big,.work.mid{grid-column:span 12}
+    .shots{grid-template-columns:repeat(2,1fr)}
+    .about{grid-template-columns:1fr;gap:40px}
+    .item{grid-template-columns:1fr;gap:8px}
+    section{padding:80px 0}
+    .scroll{display:none}
+  }
+  @media (max-width:480px){ .wrap{padding:0 18px} .skills{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="mark" href="#">Lindy <b>Chipana</b></a>
+    <div class="menu">
+      <a href="#obra">Obra</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wrap hero" style="position:relative">
+  <div>
+    <div class="kicker">Portafolio · Arte para videojuegos</div>
+    <h1>Lindy<br><em>Chipana</em> Aliaga</h1>
+    <p>Artista 2D. Diseño personajes, escenarios, interfaces y animaciones digitales que dan identidad visual a mundos interactivos.</p>
+    <div class="cta">
+      <a class="btn fill" href="#obra">Ver mi obra</a>
+      <a class="btn line" href="https://lindy28ca.itch.io/" target="_blank" rel="noopener">itch.io ↗</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <div class="arch"><img src="lindy.jpg" alt="Retrato de Lindy Chipana Aliaga"></div>
+    <div class="badge"><strong>2.º puesto</strong>International Game Jam<br>Canadore College × TECSUP</div>
+  </div>
+  <div class="scroll">Desliza ↓</div>
+</header>
+
+<section id="obra">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="num">01 — Obra</div><h2>Mundos que <em>dibujé</em></h2></div>
+      <p>Una selección de juegos donde participé en el arte: personajes, escenarios, interfaces y diseño de niveles.</p>
+    </div>
+
+    <div class="works">
+      <a class="work big rv" href="https://lindy28ca.itch.io/tupaq-llaqta" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzI4MzQwNzM5LmpwZWc=/original/JPf8%2BH.jpeg" alt="Sumaq Llaqta"></div>
+        <div class="meta"><h3>Sumaq Llaqta</h3><span class="yr">Mobile · Android</span></div>
+        <p>Juego para celulares con servicios en la nube, inspirado en paisajes andinos.</p>
+        <div class="roles"><span>Arte 2D</span><span>UI mobile</span></div>
+      </a>
+      <a class="work mid rv" href="https://lindy28ca.itch.io/eggventure" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzIzMjM5MDc2LnBuZw==/original/D%2F1uZz.png" alt="Eggventure"></div>
+        <div class="meta"><h3>Eggventure</h3><span class="yr">2024 · PC</span></div>
+        <p>Plataformas con control de gravedad. Fui la artista 2D del proyecto: personajes, escenarios, interfaces y gráficos en Photoshop.</p>
+        <div class="roles"><span>Personajes</span><span>Escenarios</span><span>UI</span><span>Niveles</span></div>
+      </a>
+      <a class="work rv" href="https://lindy28ca.itch.io/el-portal" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzIyODc4OTE2LmpwZWc=/original/CGwNlw.jpeg" alt="El Portal"></div>
+        <div class="meta"><h3>El Portal</h3><span class="yr">PC</span></div>
+        <p>Un científico atrapado en una torre enigmática que aprende a alterar su propia gravedad.</p>
+        <div class="roles"><span>Arte</span><span>Diseño de nivel</span></div>
+      </a>
+      <a class="work rv" href="https://lindy28ca.itch.io/sweet-laberinto" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzIyMDI4MzQ3LmpwZWc=/original/DgDSOg.jpeg" alt="Sweet Laberinto"></div>
+        <div class="meta"><h3>Sweet Laberinto</h3><span class="yr">PC</span></div>
+        <p>Un granjero, un laberinto de vegetales locos y un monstruo que no da tregua.</p>
+        <div class="roles"><span>Arte</span><span>Personajes</span></div>
+      </a>
+      <a class="work rv" href="https://lindy28ca.itch.io/operation-no-trace-no-trouble" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzIyMDI4Mjg4LnBuZw==/original/2EZxmA.png" alt="Operation: No Trace, No Trouble"></div>
+        <div class="meta"><h3>No Trace, No Trouble</h3><span class="yr">PC · 3D</span></div>
+        <p>Sigilo en primera persona: infíltrate en una mansión y roba sin dejar rastro. Con Alondra Rojas.</p>
+        <div class="roles"><span>Escenarios</span><span>Ambientación</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="num" style="color:#e7a596">02 — Estudios</div><h2>Bad Ice <em>Cream</em></h2></div>
+      <p>Proyecto de curso. Capturas del juego: sprites, escenarios y paleta de color.</p>
+    </div>
+    <div class="shots rv">
+      <a href="https://lindy28ca.itch.io/bad-ice-cream" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1hZ2UvMjgwNjIxOS8xNjc1ODQzMC5wbmc=/original/Ui22C3.png" alt="Captura 1"></a>
+      <a href="https://lindy28ca.itch.io/bad-ice-cream" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1hZ2UvMjgwNjIxOS8xNjc1ODQzMS5wbmc=/original/i%2BPg8J.png" alt="Captura 2"></a>
+      <a href="https://lindy28ca.itch.io/bad-ice-cream" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1hZ2UvMjgwNjIxOS8xNjc1ODQzNy5wbmc=/original/jsKej3.png" alt="Captura 3"></a>
+      <a href="https://lindy28ca.itch.io/bad-ice-cream" target="_blank" rel="noopener"><img loading="lazy" src="https://img.itch.zone/aW1hZ2UvMjgwNjIxOS8xNjc1ODQ0MC5wbmc=/original/YNzHm8.png" alt="Captura 4"></a>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi">
+  <div class="wrap about">
+    <div class="rv">
+      <div class="num" style="font-family:var(--serif);font-style:italic;color:var(--rose);font-size:1.1rem;margin-bottom:10px">03 — Sobre mí</div>
+      <p class="quote">“Me interesa crear identidades visuales y experiencias interactivas que se sientan vivas.”</p>
+      <div class="focus">
+        <span>personajes</span><span>escenarios</span><span>UI</span><span>animación 2D</span><span>color</span>
+      </div>
+    </div>
+    <div class="about-text rv">
+      <p>Estudio el 6.º ciclo de <strong>Diseño y Desarrollo de Simuladores y Videojuegos</strong> en TECSUP y me enfoco en el <strong>arte de videojuegos</strong>.</p>
+      <p>Diseño personajes, escenarios, elementos 2D, interfaces y animaciones digitales con Photoshop y Unity. Aplico composición, teoría del color y adaptación de estilos, y disfruto resolver problemas de diseño en equipo.</p>
+      <p>Mi meta es crecer como <strong>Artista 2D</strong> y aportar a la identidad visual de los juegos en los que trabajo.</p>
+      <div class="skills">
+        <div class="skill"><div class="t">Photoshop</div><div class="l">Intermedio</div><div class="bar"><i style="width:70%"></i></div></div>
+        <div class="skill"><div class="t">Unity</div><div class="l">Intermedio</div><div class="bar"><i style="width:65%"></i></div></div>
+        <div class="skill"><div class="t">3ds Max</div><div class="l">Básico</div><div class="bar"><i style="width:35%"></i></div></div>
+        <div class="skill"><div class="t">Inglés</div><div class="l">B1 · Conversacional</div><div class="bar"><i style="width:55%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria" class="alt">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="num">04 — Trayectoria</div><h2>Experiencia y <em>logros</em></h2></div>
+    </div>
+    <div class="tl">
+      <div class="item rv">
+        <div class="when">Ene – Abr 2025</div>
+        <div>
+          <h3>Pasante de Arte 2D para Videojuegos</h3>
+          <div class="org">ARK Entertainment E.I.R.L.</div>
+          <ul>
+            <li>Diseñé personajes y cartas para un juego de cartas 2D con servicios en la nube.</li>
+            <li>Elaboré assets gráficos y mantuve la coherencia del estilo para unificar la identidad visual.</li>
+            <li>Diseñé las pantallas y los elementos gráficos del menú para la versión móvil.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when">2025</div>
+        <div>
+          <div class="award">✦ 2.º puesto</div>
+          <h3>HouseLand</h3>
+          <div class="org">International Game Jam · Canadore College × TECSUP · Pixel Play 2025</div>
+          <ul>
+            <li>Aventura 2D de Halloween en Unity: personajes, escenarios y elementos visuales de una mansión embrujada.</li>
+            <li>Prototipo jugable presentado en Pixel Play 2025, producido en tiempo limitado.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when">2024</div>
+        <div>
+          <h3>Eggventure</h3>
+          <div class="org">Curso de Diseño de Videojuegos Avanzado · TECSUP</div>
+          <ul>
+            <li>Rol integral de artista 2D: personajes, escenarios, interfaces y gráficos en Photoshop.</li>
+            <li>Diseño de niveles con obstáculos, acertijos, plataformas móviles y control de gravedad.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item rv">
+        <div class="when">2023 – hoy</div>
+        <div>
+          <h3>Diseño y Desarrollo de Simuladores y Videojuegos</h3>
+          <div class="org">TECSUP · 6.º ciclo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contact">
+  <div class="wrap rv">
+    <div class="kicker" style="justify-content:center">Contacto</div>
+    <h2 style="margin-top:18px">Creemos algo <em>bonito</em></h2>
+    <p>¿Buscas arte 2D para tu juego? Escríbeme por LinkedIn o juega mis proyectos en itch.io.</p>
+    <div class="cta">
+      <a class="btn fill" href="https://www.linkedin.com/in/lindy-chipana-aliaga" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn line" href="https://lindy28ca.itch.io/" target="_blank" rel="noopener">itch.io ↗</a>
+      <a class="btn line" href="https://github.com/lindy28ca" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Lindy Chipana Aliaga</span>
+    <span>Lima, Perú · Artista 2D</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
+  const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
