@@ -74,9 +74,11 @@
   .work .frame{overflow:hidden;border-radius:6px;background:var(--paper2);aspect-ratio:4/3;position:relative}
   .work.big .frame,.work.mid .frame{aspect-ratio:16/11}
   .work .frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
-  .work:hover .frame img{transform:scale(1.05)}
+  .work .frame.uncropped{background:#30241e}
+  .work .frame.uncropped img{object-fit:contain}
+  .work:hover .frame:not(.uncropped) img{transform:scale(1.05)}
   .work .frame::after{content:"Ver proyecto →";position:absolute;left:18px;bottom:16px;background:var(--white);color:var(--ink);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:all .35s}
-  .work:hover .frame::after{opacity:1;transform:none}
+  .work:hover .frame::after,.work:focus-visible .frame::after{opacity:1;transform:none}
   .work .meta{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
   .work h3{font-family:var(--serif);font-weight:500;font-size:1.65rem;line-height:1.15}
   .work .yr{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
@@ -184,6 +186,36 @@
     </div>
 
     <div class="works">
+      <a class="work big rv" href="https://dreamotter-games.itch.io/a-taste-of-memories" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzI5MTc0NzA1LnBuZw==/original/KTVv7y.png" alt=""></div>
+        <div class="meta"><h3>A Taste of Memories</h3><span class="yr">Game Jam 2026</span></div>
+        <p>Aventura de acción en la que Eidam, un chef que ha perdido la memoria, reconstruye su historia a través de la cocina.</p>
+        <div class="roles"><span>Dream Otter Games</span></div>
+      </a>
+      <a class="work mid rv" href="https://vjcr.itch.io/masked-sight" target="_blank" rel="noopener">
+        <div class="frame uncropped"><img loading="lazy" src="https://img.itch.zone/aW1nLzI4NDc5ODM5LnBuZw==/original/HhDVX4.png" alt=""></div>
+        <div class="meta"><h3>Masked Sight</h3><span class="yr">Web · Windows</span></div>
+        <p>Plataformas 2D con acertijos. Una máscara permite alternar entre dos dimensiones para descubrir caminos y esquivar peligros.</p>
+        <div class="roles"><span>Arte 2D</span></div>
+      </a>
+      <a class="work rv" href="https://dreamotter-games.itch.io/houseland" target="_blank" rel="noopener">
+        <div class="frame uncropped"><img loading="lazy" src="https://img.itch.zone/aW1nLzIzODY3MjU0LnBuZw==/original/N9W2Os.png" alt=""></div>
+        <div class="meta"><h3>HouseLand</h3><span class="yr">Web · Android</span></div>
+        <p>Aventura 2D de Halloween. Recoge caramelos y esquiva las trampas de la mansión del Rey Calabaza.</p>
+        <div class="roles"><span>Personajes</span><span>Escenarios</span></div>
+      </a>
+      <a class="work rv" href="https://hatchimba.itch.io/alien" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzMyNDU1OTc4LnBuZw==/original/QTXcGI.png" alt=""></div>
+        <div class="meta"><h3>Alien Farms</h3><span class="yr">Windows</span></div>
+        <p>Samuel debe poner a salvo a los animales de su granja mientras un alienígena siembra el caos.</p>
+        <div class="roles"><span>Diseño de interfaz</span></div>
+      </a>
+      <a class="work rv" href="https://hatchimba.itch.io/ecos-digitales" target="_blank" rel="noopener">
+        <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzMyNDExNzc4LnBuZw==/original/o6o0aU.png" alt=""></div>
+        <div class="meta"><h3>Ecos Digitales</h3><span class="yr">Windows</span></div>
+        <p>Videojuego educativo en el que la nutria Nico acompaña a adolescentes a tomar decisiones frente al ciberacoso, el phishing y la ludopatía.</p>
+        <div class="roles"><span>Arte 2D</span><span>Diseño de interfaz</span></div>
+      </a>
       <a class="work big rv" href="https://lindy28ca.itch.io/tupaq-llaqta" target="_blank" rel="noopener">
         <div class="frame"><img loading="lazy" src="https://img.itch.zone/aW1nLzI4MzQwNzM5LmpwZWc=/original/JPf8%2BH.jpeg" alt="Sumaq Llaqta"></div>
         <div class="meta"><h3>Sumaq Llaqta</h3><span class="yr">Mobile · Android</span></div>
